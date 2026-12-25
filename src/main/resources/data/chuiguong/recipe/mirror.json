@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GXG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "X": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "chuiguong:mirror",
+    "count": 2
+  }
+}

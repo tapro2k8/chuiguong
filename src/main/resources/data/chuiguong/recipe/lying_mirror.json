@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GXG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "X": "minecraft:fermented_spider_eye"
+  },
+  "result": {
+    "id": "chuiguong:lying_mirror",
+    "count": 2
+  }
+}
