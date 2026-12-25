@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "III",
+    "PRP",
+    "  I"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:ender_pearl",
+    "R": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "chuiguong:portal_gun",
+    "count": 1
+  }
+}
