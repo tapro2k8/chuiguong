@@ -19,7 +19,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public class ChuiGuong implements ModInitializer {
@@ -40,7 +39,7 @@ public class ChuiGuong implements ModInitializer {
         ResourceKey<Block> bk = ResourceKey.create(Registries.BLOCK, id);
         ResourceKey<Item> ik = ResourceKey.create(Registries.ITEM, id);
         Block b = Registry.register(BuiltInRegistries.BLOCK, bk, new Block(BlockBehaviour.Properties.of()
-                .setId(bk).noCollision().noOcclusion().strength(0.3F).sound(SoundType.GLASS).lightLevel(s -> 7)));
+                .setId(bk).noCollision().noOcclusion().strength(0.3F).lightLevel(s -> 7)));
         Registry.register(BuiltInRegistries.ITEM, ik, new BlockItem(b, new Item.Properties().setId(ik).useBlockDescriptionPrefix()));
         return b;
     }
@@ -89,12 +88,22 @@ public class ChuiGuong implements ModInitializer {
             double x = mob.getX() + r.nextInt(RANDOM * 2 + 1) - RANDOM;
             double y = mob.getY() + r.nextInt(17) - 8;
             double z = mob.getZ() + r.nextInt(RANDOM * 2 + 1) - RANDOM;
-            if (mob.randomTeleport(x, y, z, true)) {
+            BlockPos to = BlockPos.containing(x, y, z);
+            if (!level.isLoaded(to)) continue;
+            // cần nền cứng bên dưới và 2 ô trống, không có nước hay dung nham
+            if (level.getBlockState(to.below()).getCollisionShape(level, to.below()).isEmpty()) continue;
+            if (free(level, to) && free(level, to.above())) {
+                mob.teleportTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
                 mob.setPortalCooldown(COOLDOWN);
                 sound(level, mob.blockPosition());
                 return;
             }
         }
+    }
+
+    static boolean free(ServerLevel level, BlockPos p) {
+        var s = level.getBlockState(p);
+        return s.getCollisionShape(level, p).isEmpty() && s.getFluidState().isEmpty();
     }
 
     static void sound(ServerLevel level, BlockPos p) {
